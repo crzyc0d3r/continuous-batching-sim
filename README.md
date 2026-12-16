@@ -1,8 +1,9 @@
-# continuous-batching-sim
+# Continuous batching for language model inference
 
-A CPU-only, numpy-based simulator that shows *why* modern LLM serving engines
-such as [vLLM](https://github.com/vllm-project/vllm) beat naive deployments,
-without needing a GPU or a real model.
+This CPU simulator compares batching strategies for language model
+inference. Explore how admitting requests at different times affects
+throughput without loading a model or using a GPU. The design illustrates
+continuous batching in systems such as [vLLM](https://github.com/vllm-project/vllm).
 
 ## Why
 
@@ -36,16 +37,7 @@ one token for every running sequence.
 
 ## How the pieces fit
 
-```mermaid
-flowchart LR
-    W[Workload generator\nPoisson arrivals] --> Q[Request queue]
-    Q --> S[Static scheduler\nadmit only between batches]
-    Q --> C[Continuous scheduler\nadmit every iteration]
-    S --> M[Metrics: throughput,\nlatency, utilization]
-    C --> M
-    K[KV allocator demo\ncontiguous vs paged] --> M
-    M --> R[Console report +\nthroughput_vs_load.png]
-```
+![Continuous batching for language model inference · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
