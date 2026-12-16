@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="877" height="628" viewBox="0 0 877 628" role="img" aria-labelledby="title description">
+  <title id="title">Continuous batching for language model inference · Architecture and data flow</title>
+  <desc id="description">Workload generator Poisson arrivals → Request queue. Request queue → Static scheduler admit only between batches. Request queue → Continuous scheduler admit every iteration. Static scheduler admit only between batches → Metrics: throughput, latency, utilization. Continuous scheduler admit every iteration → Metrics: throughput, latency, utilization. KV allocator demo contiguous vs paged → Metrics: throughput, latency, utilization. Metrics: throughput, latency, utilization → Console report + throughput_vs_load.png.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-clock" class="glyph"><circle cx="24" cy="24" r="20"/><path d="M24 11v14l9 6"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+  </defs>
+  <rect x="1" y="1" width="875" height="626" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M266.5,76.34 C266.5,86.06 266.5,96.66 266.5,106.81" class="edge-bg"/><path d="M266.5,76.34 C266.5,86.06 266.5,96.66 266.5,106.81" class="edge"/><polygon class="arrow" points="270.1,106.5 266.5,116.8 262.89,106.5"/></g>
+    <g class="gray"><path d="M229.19,189.24 C217.08,200.03 203.26,212.34 189.72,224.4" class="edge-bg"/><path d="M229.19,189.24 C217.08,200.03 203.26,212.34 189.72,224.4" class="edge"/><polygon class="arrow" points="192.49,226.77 182.4,230.92 187.69,221.38"/></g>
+    <g class="gray"><path d="M303.81,189.24 C319.73,203.43 338.6,220.23 355.9,235.65" class="edge-bg"/><path d="M303.81,189.24 C319.73,203.43 338.6,220.23 355.9,235.65" class="edge"/><polygon class="arrow" points="358.2,232.87 363.49,242.41 353.4,238.25"/></g>
+    <g class="gray"><path d="M231.06,333.47 C258.38,346.02 287.57,359.44 314.23,371.69" class="edge-bg"/><path d="M231.06,333.47 C258.38,346.02 287.57,359.44 314.23,371.69" class="edge"/><polygon class="arrow" points="315.66,368.38 323.51,375.95 312.65,374.93"/></g>
+    <g class="gray"><path d="M408.5,321.9 C408.5,334.87 408.5,349.65 408.5,363.55" class="edge-bg"/><path d="M408.5,321.9 C408.5,334.87 408.5,349.65 408.5,363.55" class="edge"/><polygon class="arrow" points="412.1,363.37 408.5,373.67 404.89,363.37"/></g>
+    <g class="gray"><path d="M613.97,321.9 C579.62,337.46 539.54,355.63 503.93,371.76" class="edge-bg"/><path d="M613.97,321.9 C579.62,337.46 539.54,355.63 503.93,371.76" class="edge"/><polygon class="arrow" points="505.49,375.01 494.62,375.98 502.52,368.44"/></g>
+    <g class="gray"><path d="M408.5,454.33 C408.5,463.97 408.5,474.51 408.5,484.72" class="edge-bg"/><path d="M408.5,454.33 C408.5,463.97 408.5,474.51 408.5,484.72" class="edge"/><polygon class="arrow" points="412.1,484.58 408.5,494.88 404.89,484.58"/></g>
+    <g class="ink"><rect class="node" x="140.5" y="0.01" width="252" height="76" rx="14"/><circle class="well" cx="171.5" cy="38.01" r="20"/><use xlink:href="#i-doc" transform="translate(158.3,24.81) scale(.55)"/><text x="287.5" y="32.51" class="main">Workload generator</text><text x="287.5" y="55.51" class="sub">Poisson arrivals</text></g>
+    <g class="violet"><rect class="node" x="163.5" y="121.01" width="206" height="68" rx="14"/><circle class="well" cx="194.5" cy="155.01" r="20"/><use xlink:href="#i-clock" transform="translate(181.3,141.81) scale(.55)"/><text x="287.5" y="161.01" class="main">Request queue</text></g>
+    <g class="violet"><rect class="node" x="0" y="234" width="249" height="99" rx="14"/><circle class="well" cx="31" cy="283.5" r="20"/><use xlink:href="#i-clock" transform="translate(17.8,270.3) scale(.55)"/><text x="145.5" y="266.5" class="main">Static scheduler</text><text x="145.5" y="289.5" class="sub">admit only between</text><text x="145.5" y="312.5" class="sub">batches</text></g>
+    <g class="violet"><rect class="node" x="276" y="245.5" width="265" height="76" rx="14"/><circle class="well" cx="307" cy="283.5" r="20"/><use xlink:href="#i-clock" transform="translate(293.8,270.3) scale(.55)"/><text x="429.5" y="278" class="main">Continuous scheduler</text><text x="429.5" y="301" class="sub">admit every iteration</text></g>
+    <g class="green"><rect class="node" x="281" y="378.01" width="255" height="76" rx="14"/><circle class="well" cx="312" cy="416.01" r="20"/><use xlink:href="#i-bars" transform="translate(298.8,402.81) scale(.55)"/><text x="429.5" y="410.51" class="main">Metrics: throughput,</text><text x="429.5" y="433.51" class="sub">latency, utilization</text></g>
+    <g class="ink"><rect class="node" x="568" y="245.5" width="257" height="76" rx="14"/><circle class="well" cx="599" cy="283.5" r="20"/><use xlink:href="#i-doc" transform="translate(585.8,270.3) scale(.55)"/><text x="717.5" y="278" class="main">KV allocator demo</text><text x="717.5" y="301" class="sub">contiguous vs paged</text></g>
+    <g class="ink"><rect class="node" x="265" y="499.01" width="287" height="76" rx="14"/><circle class="well" cx="296" cy="537.01" r="20"/><use xlink:href="#i-bars" transform="translate(282.8,523.81) scale(.55)"/><text x="429.5" y="531.51" class="main">Console report +</text><text x="429.5" y="554.51" class="sub">throughput_vs_load.png</text></g>
+  </g>
+</svg>
